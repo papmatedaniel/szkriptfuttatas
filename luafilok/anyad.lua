@@ -1,0 +1,8 @@
+Debug.ChangePlayerEntity('CreatureVillagerElise')
+Debug.SetHeroGodMode( true )
+Debug.SetHeroWearingGauntletOfType('', EHand.HAND_LEFT)
+Debug.SetHeroWearingGauntletOfType('', EHand.HAND_RIGHT)
+Debug.GiveHeroWeapon('ObjectInventoryWeaponSwordBasic')
+Debug.GiveHeroWeapon('ObjectInventoryWeaponPistolBasic')
+Debug.GiveAllWeapons()
+Debug.LoadLevel('Fable3', 'Optional\\TheLostWorks', '')

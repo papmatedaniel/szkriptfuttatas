@@ -1,0 +1,167 @@
+import customtkinter
+from pythonfiles.app_.basenav_window import SimpleInfoPage
+from pythonfiles.gold.gold import GoldWindow
+from pythonfiles.save.save import SaveHandler
+from pythonfiles.show.show import ShowSettingsWindow
+from pythonfiles.weapons.weapons_root import WeaponRootWindow
+from pythonfiles.character.character_root import CharacterRootWindow
+from pythonfiles.app_.important import weapons_data, characters_data, teleport_data
+from pythonfiles.teleport.teleport_root import TeleportRootWindow
+
+class App(customtkinter.CTk):
+    """
+    The main application class that handles the main window and navigation.
+    """
+    def __init__(self):
+        super().__init__()
+
+        self.title("Fable III Menu")
+        app_width = 400
+        app_height = 550 # Height increased for the extra button and status label
+        # Set window position to the center of the screen
+        screen_width = self.winfo_screenwidth()
+        screen_height = self.winfo_screenheight()
+        x = (screen_width / 2) - (app_width / 2)
+        y = (screen_height / 2) - (app_height / 2)
+        self.geometry(f"{app_width}x{app_height}+{int(x)}+{int(y)}")
+
+        self.grid_columnconfigure(0, weight=1)
+        self.grid_rowconfigure(0, weight=1)
+
+        # Global variables for storing settings
+        self.global_selected_character_command = customtkinter.StringVar(value="None selected")
+        self.global_godmode_status = customtkinter.StringVar(value="OFF")
+        self.global_left_gauntlet_status = customtkinter.BooleanVar(value=False)
+        self.global_right_gauntlet_status = customtkinter.BooleanVar(value=False)
+        self.global_fable2_melee_weapon = customtkinter.StringVar(value="None selected")
+        self.global_fable2_ranged_weapon = customtkinter.StringVar(value="None selected")
+        self.global_fable3_all_weapon_status = customtkinter.StringVar(value="inactive")
+        self.global_selected_teleport_status = customtkinter.StringVar(value="None selected")
+        self.global_gold_amount = customtkinter.StringVar(value="0")
+
+
+        # Main frame containing buttons
+        self.main_frame = customtkinter.CTkFrame(self, corner_radius=0)
+        self.main_frame.grid(row=0, column=0, sticky="nsew")
+        self.main_frame.grid_columnconfigure(0, weight=1)
+        # 7 buttons + label + status label
+        self.main_frame.grid_rowconfigure((0, 1, 2, 3, 4, 5, 6, 7, 8), weight=1)
+
+        self.label = customtkinter.CTkLabel(self.main_frame, text="Fable III Menu", font=customtkinter.CTkFont(size=20, weight="bold"))
+        self.label.grid(row=0, column=0, padx=20, pady=20)
+
+        # Buttons to open different windows (Main Menu)
+        self.button_characters = customtkinter.CTkButton(self.main_frame, text="Characters", command=lambda: self.show_window("Characters"))
+        self.button_characters.grid(row=1, column=0, padx=20, pady=10)
+
+        self.button_weapons = customtkinter.CTkButton(self.main_frame, text="Weapons", command=lambda: self.show_window("Weapons"))
+        self.button_weapons.grid(row=2, column=0, padx=20, pady=10)
+
+        self.button_weapon_morphing = customtkinter.CTkButton(self.main_frame, text="Weapon Morphing", command=lambda: self.show_window("Weapon Morphing"))
+        self.button_weapon_morphing.grid(row=3, column=0, padx=20, pady=10)
+
+        
+        self.button_teleport = customtkinter.CTkButton(self.main_frame, text="Teleport", command=lambda: self.show_window("Teleport"))
+        self.button_teleport.grid(row=4, column=0, padx=20, pady=10)
+
+        self.button_gold = customtkinter.CTkButton(self.main_frame, text="Gold", command=lambda: self.show_window("Gold"))
+        self.button_gold.grid(row=5, column=0, padx=20, pady=10)
+        
+        # "Show Settings" button
+        self.button_show_settings = customtkinter.CTkButton(self.main_frame, text="Show current settings", command=lambda: self.show_window("Show Settings"))
+        self.button_show_settings.grid(row=6, column=0, padx=20, pady=10)
+
+        # New "Save" button
+        self.save_handler = SaveHandler(self, weapons_data, characters_data, teleport_data) # Initialize SaveHandler
+        self.button_save = customtkinter.CTkButton(self.main_frame, text="Save", command=self.save_handler.handle_save_button_click)
+        self.button_save.grid(row=7, column=0, padx=20, pady=10)
+
+        # Status label for App messages
+        self.status_label = customtkinter.CTkLabel(self.main_frame, text="", font=customtkinter.CTkFont(size=12))
+        self.status_label.grid(row=8, column=0, padx=20, pady=10, sticky="s")
+
+
+        # References to secondary windows
+        self.characters_window = None
+        self.weapons_window = None
+        self.weapon_morphing_window = None
+        self.gold_window = None
+        self.teleport_window = None
+        self.show_settings_window = None # New window reference
+
+    def show_window(self, window_name):
+        """
+        Displays a given secondary window.
+        The main window does not disappear when the "Show Settings" window is opened.
+        """
+        self.status_label.configure(text="") # Clear previous status message
+
+        if window_name == "Show Settings":
+            # When the "Show Settings" window is opened, the main window does not disappear
+            if self.show_settings_window is None or not self.show_settings_window.winfo_exists():
+                self.show_settings_window = ShowSettingsWindow(self, 
+                                                               self.global_selected_character_command,
+                                                               self.global_godmode_status,
+                                                               self.global_left_gauntlet_status,
+                                                               self.global_right_gauntlet_status,
+                                                               self.global_fable2_melee_weapon,
+                                                               self.global_fable2_ranged_weapon,
+                                                               self.global_fable3_all_weapon_status,
+                                                               self.global_gold_amount,
+                                                               self.global_selected_teleport_status)
+            self.show_settings_window.deiconify()
+            # Place the new window in focus, but the main window remains visible
+            self.show_settings_window.focus() 
+        else:
+            # When other windows are opened, hide the main window
+            self.withdraw()
+            if window_name == "Characters":
+                if self.characters_window is None or not self.characters_window.winfo_exists():
+                    self.characters_window = CharacterRootWindow(self, characters_data, self.global_selected_character_command,
+                                                                 self.global_godmode_status, self.global_left_gauntlet_status, self.global_right_gauntlet_status)
+                self.characters_window.deiconify()
+            elif window_name == "Weapons":
+                if self.weapons_window is None or not self.weapons_window.winfo_exists():
+                    self.weapons_window = WeaponRootWindow(self, weapons_data,
+                                                           self.global_fable2_melee_weapon, self.global_fable2_ranged_weapon,
+                                                           self.global_fable3_all_weapon_status)
+                self.weapons_window.deiconify()
+            elif window_name == "Weapon Morphing":
+                if self.weapon_morphing_window is None or not self.weapon_morphing_window.winfo_exists():
+                    self.weapon_morphing_window = SimpleInfoPage(self, "Weapon morphing info")
+                self.weapon_morphing_window.deiconify()
+            elif window_name == "Teleport":
+                if self.teleport_window is None or not self.teleport_window.winfo_exists():
+                    self.teleport_window = TeleportRootWindow(self, teleport_data, self.global_selected_teleport_status)
+                self.teleport_window.deiconify()
+            elif window_name == "Gold":
+                if self.gold_window is None or not self.gold_window.winfo_exists():
+                    self.gold_window = GoldWindow(self, "Gold settings", self.global_gold_amount)
+                self.gold_window.deiconify()
+
+
+    def show_main_window(self):
+        """
+        Displays the main window and hides all secondary windows (if they exist).
+        """
+        self.deiconify() # Display the main window
+        # Hide all other secondary windows, unless it's the Show Settings window
+        if self.characters_window and self.characters_window.winfo_exists(): 
+            self.characters_window.withdraw()
+        if self.weapons_window and self.weapons_window.winfo_exists(): 
+            self.weapons_window.withdraw()
+        if self.weapon_morphing_window and self.weapon_morphing_window.winfo_exists(): 
+            self.weapon_morphing_window.withdraw()
+        if self.teleport_window and self.teleport_window.winfo_exists(): 
+            self.teleport_window.withdraw()
+        if self.gold_window and self.gold_window.winfo_exists(): 
+            self.gold_window.withdraw()
+        # The show_settings_window does not automatically hide, the user closes it manually
+
+
+
+if __name__ == "__main__":
+    app = App()
+    app.mainloop()
+
+

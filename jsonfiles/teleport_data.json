@@ -1,0 +1,74 @@
+{
+    "Bowerstone": {
+        "Bowerstone Castle": "Albion\\BowerstoneCastle",
+        "The Catacombs": "Albion\\EscapeCave",
+        "Bowerstone Old Quarter": "Albion\\CastleBattle",
+        "Bowerstone Market": "Albion\\BWSMarket",
+        "Hideout": "Optional\\Hideout",
+        "Bowerstone Industrial": "Albion\\BowerstoneIndustrial",
+        "Sewers": "Albion\\Sewers",
+        "The Cesspools": "Optional\\BWSIndustrialCave",
+        "Orphanage": "Optional\\Orphanage"
+    },
+    "Mistpeak": {
+        "Mistpeak Valley": "Albion\\MistpeakValley",
+        "Chillbreath Caverns": "Albion\\MistPeakCave",
+        "Hunter's Lodge": "Optional\\TestLevelGrove",
+        "Mercenary Camp": "Albion\\MistPeak_RenegadeCamp",
+        "Dweller Camp": "Albion\\MistPeak_GypsyCamp",
+        "Brightwall Village": "Albion\\BrightwallVillage",
+        "Reliquary": "Albion\\OldRepository",
+        "The Prism": "DemonDoors\\BW_DemonDoor"
+    },
+    "Millfields": {
+        "Millfields": "Albion\\NewMillFields",
+        "Millfield Mines": "Optional\\MillfieldMines",
+        "Reaver's Manor": "Albion\\HawneManorCellars",
+        "The Hole": "Albion\\TheHole",
+        "Pepperpot Cave": "CavesAndTombs\\RitualCave",
+        "Dankwater Cavern": "Optional\\EpicCaveTest",
+        "Silverpines": "Optional\\Cursewood",
+        "Driftwood": "Optional\\Driftwood"
+    },
+    "Mourningwood": {
+        "Mourningwood": "Albion\\Mangroves",
+        "Ossuary": "Optional\\GhostTown",
+        "Sunset House": "Optional\\Sunset House",
+        "Dark Sanctum": "Optional\\SkormRuins"
+    },
+    "Aurora": {
+        "City of Aurora": "Aurora\\BloodWeShare",
+        "Auroran Mine": "Aurora\\EnigmaDungeon",
+        "Sandfall Palace": "Aurora\\DesertPleasureCave",
+        "The Veiled Path": "Aurora\\AuroranCanyon",
+        "Shifting Sands": "Aurora\\TheDesert",
+        "Unknown Shore": "Albion\\IsleOfMists",
+        "Shadelight": "Albion\\ShadeLight",
+        "Crossroads of Passing": "CavesAndTombs\\ArrowBlockShock",
+        "The Enigma": "CavesAndTombs\\FamilyCrypt"
+    },
+    "Demon Doors": {
+        "Demon Door Retirement Home": "DemonDoors\\MPV_DemonDoor",
+        "Planet One": "DemonDoors\\MW_DemonDoor",
+        "Twitcher's Curtains": "DemonDoors\\MF_DemonDoor",
+        "Last Orders": "DemonDoors\\BLO_DemonDoor",
+	    "The Moral View": "DemonDoors\\SS_DemonDoor",
+        "Pools of Sorrow": "Optional\\TestLevel",
+        "Road To Rule": "Episode1\\PrisonDemonDoor"
+    },
+    "DLC": {
+        "Understone": "Optional\\UnderStone",
+        "Orison Interior": "Episode1\\PrisonInterior",
+        "Clockwork Island": "Episode1\\Clockman",
+        "Ravenscar Prison": "Episode1\\RavenscarPrison",
+	    "Godwin Estate": "Episode1\\TheVestiges"
+    },
+    "Extra": {
+        "Missing Play": "Optional\\TheLostWorks",
+        "Lightwater Village": "Optional\\TableTop",
+        "Road To Rule": "DemonDoors\\RoadToRule",
+        "Gamestart": "pvp_gui\\frontend",
+	"Map Table": "maps\\worldmap",
+        "Sanctuary Room": "pvp_gui\\gui"
+    }
+}
