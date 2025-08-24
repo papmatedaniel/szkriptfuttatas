@@ -10,80 +10,42 @@
         }
 
     },
-    "Heroes": {
-        "Male": "CreatureHero",
-        "Female": "CreatureHeroFemale"
-    },
-    "Npc": {
-            "Theresa": "CreatureVillagerScriptedTheresa",
-            "Logan": "CreatureVillagerScriptedLogan",
-            "Reaver": "ReaverTemplate",
-            "Elise": "CreatureVillagerElise",
-            "Elliot": "CreatureVillagerElliot",
-            "Ben Finn": "CreatureVillagerScriptedBennFinn",
-            "Swift": "CreatureVillagerScriptedSwift",
-            "Sir Walter": "CreatureVillagerScriptedSirWalterBase",
-            "Kalin": "CreatureVillagerScriptedKalin",
-            "Page": "CreatureVillagerScriptedPage",
-            "Page Masked Disguise": "CreatureVillagerScriptedPageMasked",
-            "Page Unmasked Disguise": "CreatureVillagerScriptedPageUnMasked",
-            "Boulder": "CreatureVillagerScriptedBoulder",
-            "Saker": "CreatureVillagerScriptedSaker",
-            "Veronica": "CreatureVillagerVeronica",
-            "Vincent": "CreatureVillagerVincent",
-            "Boy": "CreatureVillagerHerosSon",
-            "Girl": "CreatureVillagerHerosDaughter",
-            "Male Whore": "CreatureVillagerWhoreMale",
-            "Female Whore": "CreatureVillagerWhoreFemale",
-            "Male Noble": "CreatureVillagerPoshMale",
-            "Female Noble": "CreatureVillagerPoshFemale"
-        },
-        "Soldiers": {
-            "Soldier": "CreatureSoldier",
-            "Elite Soldier": "CreatureSoldierElite",
-            "Logan's Soldier": "CreatureLoganSoldier",
-            "Logan's Elite Soldier": "CreatureLoganSoldierElite",
-            "Logan's Pistolier Soldier": "CreatureLoganSoldierPistolier",
-            "Logan's Grenadier Soldier": "CreatureLoganLoganSoldierGrenadier",
-            "Basic Melee Renegade": "CreatureRenegadeBasicMelee",
-            "Basic Ranged Renegade": "CreatureRenegadeBasicRanged",
-            "Elite Renegade": "CreatureRenegadeElite",
-            "Super Elite Renegade": "CreatureRenegadeSuperElite",
-            "Renegade Leader Boss Captain Saker": "CreatureRenegadeLeaderBossCaptainSaker",
-            "Renegade Leader": "CreatureRenegadeLeader",
-            "Elite Renegade Leader": "CreatureRenegadeEliteLeader"
-        },
-        "Creatures": {
-            "Hobbes": {
-                "Hobbe": "CreatureHobbe",
-                "Ambusher Hobbe": "CreatureHobbeAmbusher",
-                "Elite Ambusher Hobbe": "CreatureHobbeAmbusherElite",
-                "Indoor Ambusher Hobbe": "CreatureHobbeIndoorAmbusher",
-                "Elite Indoor Ambusher Hobbe": "CreatureHobbeIndoorAmbusherElite",
-                "Elite Sniper Hobbe": "CreatureHobbeEliteSniper",
-                "Elite Hobbe": "CreatureHobbeElite",
-                "Caster Hobbe": "CreatureHobbeCaster",
-                "Elite Caster Hobbe": "CreatureHobbeEliteCaster",
-                "Skeleton Hobbe": "CreatureHobbeSkeleton",
-                "Elite Skeleton Hobbe": "CreatureHobbeEliteSkeleton",
-                "Skeleton Boss Hobbe": "CreatureHobbeBossSkeleton"
+    "Character": {
+        "Unique": {
+                "Theresa": "Theresa",
+                "Mark": "Mark",
+                "Jim": "Jim",
+                "Lesley": "Lesley",
+                "Elliot": "Elliot",
+                "Max": "Max",
+                "Sam": "Sam",
+                "Brian": "Brian"
             },
-            "Wolves": {
-                "Wolf": "CreatureWolf",
-                "Hollow Wolf": "CreatureHollowWolf"
+            "Villager": {
+                "Samuel": "Samuel",
+                "Laszlo": "Laszlo",
+                "Gerald": "Gerald",
+                "Horace": "Horace",
+                "Jacob": "Jacob",
+                "Rhys": "Rhys",
+                "Pinch": "Pinch",
+                "Bernard": "Bernard",
+                "Albus": "Albus",
+                "Linda": "Linda",
+                "Geraldine": "Geraldine",
+                "Patsy": "Patsy",
+                "Wilma": "Wilma"
             },
-            "Balverines": {
-                "Balverine": "CreatureBalverine",
-                "Blooded Balverine": "CreatureBalverineBlooded",
-                "White Balverine": "CreatureBalverineSire"
+            "Noble": {
+                "Lambert": "Lambert",
+                "Vincent": "Vincent",
+                "Veronica": "Veronica",
+                "Muriel": "Muriel"
             },
-            "Aurora": {
-                "Sand Fury": "CreatureDervish",
-                "Minion": "CreatureMinionMelee",
-                "Sentinel": "CreatureSentinel"
-            },
-            "Extra": {
-                "Colin": "CreatureRoboMinion"
-        }
+            "Mercenary": {
+                "Lemmy": "Lemmy",
+                "Vince": "Vince"
+            }
     }
+    
 }

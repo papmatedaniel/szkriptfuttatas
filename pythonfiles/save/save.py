@@ -86,7 +86,8 @@ class SaveHandler:
                     if found_cmd: 
                         break
             if found_cmd:
-                lines_to_write.append(f"Debug.ChangePlayerEntity('{found_cmd}')")
+                # lines_to_write.append(f"Debug.ChangePlayerEntity('{found_cmd}')")
+                lines_to_write.append(f"GraphicAppearanceMorph.SetCharacterRecord(QuestManager.HeroEntity, '{found_cmd}')")
 
 
         # Godmode

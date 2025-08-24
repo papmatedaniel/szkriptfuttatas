@@ -1,66 +1,98 @@
 import customtkinter
-from pythonfiles.app_.basenav_window import BaseNavWindow
+from pythonfiles.app_.generic_root_window import GenericRootWindow
 from pythonfiles.weapons.weapon_selection import WeaponsSelectionWindow
-from pythonfiles.weapons.weapon_category import Fable2WeaponCategoryWindow
+from typing import Dict, Any
 
-
-
-class WeaponRootWindow(BaseNavWindow):
+class Fable2RootWindow(GenericRootWindow):
     """
-    The main "Weapons" window, which displays weapon categories.
+    Egy dedikált ablak a Fable 2 fegyverkategóriák (Melee, Ranged) számára.
+    Ezt az ablakot a fő WeaponsRootWindow nyitja meg.
     """
-
-    def __init__(self, master_window, weapon_data, global_fable2_melee_weapon, global_fable2_ranged_weapon, global_fable3_all_weapon_status):
-        super().__init__(master_window, "Weapon categories", width=400, height=450)
-        self.weapon_data = weapon_data
+    def __init__(self,
+                 master_window,
+                 category_name: str,
+                 category_data: Dict[str, Any],
+                 global_fable2_melee_weapon: customtkinter.StringVar,
+                 global_fable2_ranged_weapon: customtkinter.StringVar,
+                 global_fable3_all_weapon_status: customtkinter.StringVar):
+        
+        # A globális változókat tovább kell adnunk, hogy a végső ablak is elérje őket
         self.global_fable2_melee_weapon = global_fable2_melee_weapon
         self.global_fable2_ranged_weapon = global_fable2_ranged_weapon
         self.global_fable3_all_weapon_status = global_fable3_all_weapon_status
 
-        self.label.configure(text="Choose the weapon category!")
-        self.label.grid(row=0, column=0, padx=20, pady=20, columnspan=1)
+        # Ez az ablak-leképezés már a konkrét fegyverválasztó ablakra mutat
+        window_map = {
+            sub_category: {
+                'class': WeaponsSelectionWindow,
+                'constructor_args': [
+                    'self',
+                    'category_name',  # Ez lesz "Melee" vagy "Ranged"
+                    'category_data',  # A konkrét fegyverek adatai
+                    'global_fable2_melee_weapon',
+                    'global_fable2_ranged_weapon',
+                    'global_fable3_all_weapon_status'
+                ],
+                'sync_radio': True
+            } for sub_category in category_data.keys()
+        }
 
+        # A GenericRootWindow szülő konstruktorának hívása a Fable 2 adatokkal
+        super().__init__(
+            master_window=master_window,
+            title="Fable 2 Weapons",
+            data=category_data,
+            window_map=window_map,
+            label_text="Choose a Fable 2 weapon type!"
+        )
 
-        self.content_frame.grid_rowconfigure((1, 2), weight=1) # Rows for buttons
+class WeaponRootWindow(GenericRootWindow):
+    """
+    A fegyverválasztás fő ablaka, amely szétválasztja a Fable 2 és Fable 3 opciókat.
+    """
+    def __init__(self,
+                 master_window,
+                 data: Dict[str, Any],
+                 global_fable2_melee_weapon: customtkinter.StringVar,
+                 global_fable2_ranged_weapon: customtkinter.StringVar,
+                 global_fable3_all_weapon_status: customtkinter.StringVar):
 
-        # Buttons for main categories (Fable2, Fable3)
-        row_offset = 1 # Buttons start from row 1, because row 0 is the label
+        self.global_fable2_melee_weapon = global_fable2_melee_weapon
+        self.global_fable2_ranged_weapon = global_fable2_ranged_weapon
+        self.global_fable3_all_weapon_status = global_fable3_all_weapon_status
 
-        for category_name in self.weapon_data.keys():
-            button = customtkinter.CTkButton(
-                self.content_frame,
-                text=category_name,
-                command=lambda name=category_name: self.show_category_window(name)
-            )
-            button.grid(row=row_offset, column=0, padx=20, pady=10, sticky="ew")
-            row_offset += 1
+        # A fő ablak-leképezés most már különböző osztályokra mutat
+        window_map = {
+            "Fable 2": {
+                'class': Fable2RootWindow, # <-- A Fable 2 gomb egy köztes ablakot nyit meg
+                'constructor_args': [
+                    'self',
+                    'category_name',
+                    'category_data',
+                    'global_fable2_melee_weapon',
+                    'global_fable2_ranged_weapon',
+                    'global_fable3_all_weapon_status'
+                ],
+            },
+            "Fable 3": {
+                'class': WeaponsSelectionWindow, # <-- A Fable 3 gomb egyből a választó ablakot
+                'constructor_args': [
+                    'self',
+                    'category_name',
+                    'category_data',
+                    'global_fable2_melee_weapon',
+                    'global_fable2_ranged_weapon',
+                    'global_fable3_all_weapon_status'
+                ],
+                'sync_radio': True
+            }
+        }
 
-        # Set content_frame grid_rowconfigure to match the actual row number + 1 for padding
-        self.content_frame.grid_rowconfigure(row_offset, weight=1)
-
-        # Child windows for categories
-        self.fable2weapons_window = None
-        self.fable3weapons_window = None
-
-    def show_category_window(self, category_name):
-        """
-        Displays the selected weapon category window.
-        """
-        self.withdraw() # Hides the current window
-        if category_name == "Fable 2":
-            if self.fable2weapons_window is None or not self.fable2weapons_window.winfo_exists():
-                # Creates the Fable2 category window with buttons, passing the global weapon variables
-                self.fable2weapons_window = Fable2WeaponCategoryWindow(self, self.weapon_data[category_name],
-                                                                       self.global_fable2_melee_weapon, self.global_fable2_ranged_weapon)
-
-            self.fable2weapons_window.deiconify()
-            self.child_windows["Fable 2"] = self.fable2weapons_window # Store reference
-        elif category_name == "Fable 3":
-            if self.fable3weapons_window is None or not self.fable3weapons_window.winfo_exists():
-                # Creates the Fable3weapons window with radio buttons, passing the global all weapon variable
-                self.fable3weapons_window = WeaponsSelectionWindow(self, category_name, self.weapon_data[category_name],
-                                                                   None, None, self.global_fable3_all_weapon_status) # No melee/ranged here
-            self.fable3weapons_window.deiconify()
-            self.child_windows["Fable 3"] = self.fable3weapons_window # Store reference
-
-
+        # A fő GenericRootWindow konstruktorának hívása
+        super().__init__(
+            master_window=master_window,
+            title="Weapons",
+            data=data,
+            window_map=window_map,
+            label_text="Choose a game!"
+        )

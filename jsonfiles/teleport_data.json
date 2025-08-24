@@ -54,11 +54,11 @@
         "Last Orders": "DemonDoors\\BLO_DemonDoor",
 	    "The Moral View": "DemonDoors\\SS_DemonDoor",
         "Pools of Sorrow": "Optional\\TestLevel",
-        "Road To Rule": "Episode1\\PrisonDemonDoor"
+        "Cartographilia": "Episode1\\PrisonDemonDoor"
     },
     "DLC": {
         "Understone": "Optional\\UnderStone",
-        "Orison Interior": "Episode1\\PrisonInterior",
+        "Prison Interior": "Episode1\\PrisonInterior",
         "Clockwork Island": "Episode1\\Clockman",
         "Ravenscar Prison": "Episode1\\RavenscarPrison",
 	    "Godwin Estate": "Episode1\\TheVestiges"
