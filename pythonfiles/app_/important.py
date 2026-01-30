@@ -22,3 +22,10 @@ with open(character_path, 'r') as file:
 teleport_path = get_resource_path('jsonfiles/teleport_data.json')
 with open(teleport_path, 'r') as file:
     teleport_data = json.load(file)
+
+
+# Provided sercret_setting data
+# Helyes útvonal meghatározása az EXE-hez is
+sercret_settings_path = get_resource_path('jsonfiles/secret_settings_data.json')
+with open(sercret_settings_path, 'r') as file:
+    secret_settings_data = json.load(file)

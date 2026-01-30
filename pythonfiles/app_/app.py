@@ -5,8 +5,9 @@ from pythonfiles.save.save import SaveHandler
 from pythonfiles.show.show import ShowSettingsWindow
 from pythonfiles.weapons.weapons_root import WeaponRootWindow
 from pythonfiles.character.character_root import CharacterRootWindow
-from pythonfiles.app_.important import weapons_data, characters_data, teleport_data
+from pythonfiles.app_.important import weapons_data, characters_data, teleport_data, secret_settings_data
 from pythonfiles.teleport.teleport_root import TeleportRootWindow
+from pythonfiles.secret_settings.secret_menu_root import SecretRootWindow
 
 class App(customtkinter.CTk):
     """
@@ -42,6 +43,8 @@ class App(customtkinter.CTk):
         self.global_fable3_all_weapon_status = customtkinter.StringVar(value="inactive")
         self.global_selected_teleport_status = customtkinter.StringVar(value="None selected")
         self.global_gold_amount = customtkinter.StringVar(value="0")
+        self.global_selected_secret_command = customtkinter.StringVar(value="None selected")
+        
 
 
         # Main frame containing buttons
@@ -53,6 +56,7 @@ class App(customtkinter.CTk):
 
         self.label = customtkinter.CTkLabel(self.main_frame, text="Fable III Menu", font=customtkinter.CTkFont(size=20, weight="bold"))
         self.label.grid(row=0, column=0, padx=20, pady=20)
+        self.label.bind("<Button-1>", self.secret_callback) # Bal klikk esemény bekötése
 
         # Buttons to open different windows (Main Menu)
         self.button_characters = customtkinter.CTkButton(self.main_frame, text="Characters", command=lambda: self.show_window("Characters"))
@@ -76,7 +80,7 @@ class App(customtkinter.CTk):
         self.button_show_settings.grid(row=6, column=0, padx=20, pady=10)
 
         # Initialize SaveHandler
-        self.save_handler = SaveHandler(self, weapons_data, characters_data, teleport_data) 
+        self.save_handler = SaveHandler(self, weapons_data, characters_data, teleport_data, secret_settings_data) 
         
         # Manuális "Save" gomb (átnevezve az egyértelműség kedvéért)
         self.button_save = customtkinter.CTkButton(self.main_frame, text="Save Now (Manual)", command=self.save_handler.handle_save_button_click)
@@ -103,6 +107,7 @@ class App(customtkinter.CTk):
         self.gold_window = None
         self.teleport_window = None
         self.show_settings_window = None 
+        self.secret_window = None
 
     def _auto_save_loop(self):
         """
@@ -187,6 +192,24 @@ class App(customtkinter.CTk):
         if self.gold_window and self.gold_window.winfo_exists(): 
             self.gold_window.withdraw()
         # The show_settings_window does not automatically hide, the user closes it manually
+        if self.secret_window and self.secret_window.winfo_exists():
+            self.secret_window.withdraw()
+
+
+    def secret_callback(self, event):
+            """Ez a függvény fut le, ha a Fable III feliratra kattintasz."""
+            print("Titkos menü aktiválva!")
+            self.status_label.configure(text="Secret settings unlocked!", text_color="red") # Piros, hogy feltűnőbb legyen
+
+            # Ha még nincs létrehozva az ablak, vagy bezárták (nem létezik)
+            if self.secret_window is None or not self.secret_window.winfo_exists():
+                self.secret_window = SecretRootWindow(
+                    master_window=self, 
+                    secret_data=secret_settings_data, 
+                    global_secret_command=self.global_selected_secret_command
+                )
+            else:
+                self.secret_window.focus()  # Ha már nyitva van, hozza előre
 
     def _reset_settings_window_priority(self):
             """
