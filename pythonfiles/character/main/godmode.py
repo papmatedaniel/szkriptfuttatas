@@ -16,7 +16,7 @@ class GodModeSubSelectionWindow(BaseNavWindow): # Changed to inherit directly fr
         # Find key based on 'true' and 'false' values
         godmode_active_key = ""
         godmode_deactive_key = ""
-        # JAVÍRANi
+        # JAVÍTANi
         for key, value in data.items():
             if "true" in value:
                 godmode_active_key = key

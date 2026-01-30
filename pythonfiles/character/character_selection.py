@@ -62,13 +62,21 @@ class CharacterSelectionWindow(BaseNavWindow):
                 row_offset += 1
             last_row = row_offset
 
+        # Add the 'Stop' button
+        self.deactivate_button = customtkinter.CTkButton(
+            self.content_frame,
+            text="Stop",
+            command=self.deactivate_character_event
+        )
+        self.deactivate_button.grid(row=last_row, column=0, pady=20, padx=20, sticky="ew", columnspan=2 if num_options > 8 else 1)
+        last_row += 1
 
         self.selected_label = customtkinter.CTkLabel(
             self.content_frame,
             text=f"Selected: {self.radio_var.get()}",
             font=customtkinter.CTkFont(size=14)
         )
-        # Place selected_label below radio buttons, for both 1 or 2 columns
+        # Place selected_label below radio buttons and the 'Stop' button
         self.selected_label.grid(row=last_row, column=0, padx=20, pady=10, sticky="ew", columnspan=2 if num_options > 8 else 1)
         self.content_frame.grid_rowconfigure(last_row + 1, weight=1) # Extra row for padding
 
@@ -84,7 +92,16 @@ class CharacterSelectionWindow(BaseNavWindow):
         if self.global_selected_character_command is not None:
             self.global_selected_character_command.set(selected_value)
         print(f"Selected character: {selected_value}")
-
+    
+    def deactivate_character_event(self):
+        """
+        Deactivates the current character selection.
+        """
+        if self.global_selected_character_command is not None:
+            self.global_selected_character_command.set("None selected")
+            self.radio_var.set("None selected")
+            self.selected_label.configure(text=f"Selected: None selected")
+            print("Character selection stopped.")
 
     def sync_radio_buttons(self):
         """

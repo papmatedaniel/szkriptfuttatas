@@ -12,12 +12,16 @@ class App(customtkinter.CTk):
     """
     The main application class that handles the main window and navigation.
     """
+    
+    # ÚJ: Automatikus mentés intervalluma millisecondben (2 másodperc)
+    AUTO_SAVE_INTERVAL_MS = 2000 
+    
     def __init__(self):
         super().__init__()
 
         self.title("Fable III Menu")
         app_width = 400
-        app_height = 550 # Height increased for the extra button and status label
+        app_height = 580 # Megnövelt méret az új címkének
         # Set window position to the center of the screen
         screen_width = self.winfo_screenwidth()
         screen_height = self.winfo_screenheight()
@@ -44,8 +48,8 @@ class App(customtkinter.CTk):
         self.main_frame = customtkinter.CTkFrame(self, corner_radius=0)
         self.main_frame.grid(row=0, column=0, sticky="nsew")
         self.main_frame.grid_columnconfigure(0, weight=1)
-        # 7 buttons + label + status label
-        self.main_frame.grid_rowconfigure((0, 1, 2, 3, 4, 5, 6, 7, 8), weight=1)
+        # 7 buttons + 3 label/spacer + Auto-save
+        self.main_frame.grid_rowconfigure((0, 1, 2, 3, 4, 5, 6, 7, 8, 9), weight=1)
 
         self.label = customtkinter.CTkLabel(self.main_frame, text="Fable III Menu", font=customtkinter.CTkFont(size=20, weight="bold"))
         self.label.grid(row=0, column=0, padx=20, pady=20)
@@ -71,14 +75,25 @@ class App(customtkinter.CTk):
         self.button_show_settings = customtkinter.CTkButton(self.main_frame, text="Show current settings", command=lambda: self.show_window("Show Settings"))
         self.button_show_settings.grid(row=6, column=0, padx=20, pady=10)
 
-        # New "Save" button
-        self.save_handler = SaveHandler(self, weapons_data, characters_data, teleport_data) # Initialize SaveHandler
-        self.button_save = customtkinter.CTkButton(self.main_frame, text="Save", command=self.save_handler.handle_save_button_click)
-        self.button_save.grid(row=7, column=0, padx=20, pady=10)
-
+        # Initialize SaveHandler
+        self.save_handler = SaveHandler(self, weapons_data, characters_data, teleport_data) 
+        
+        # Manuális "Save" gomb (átnevezve az egyértelműség kedvéért)
+        self.button_save = customtkinter.CTkButton(self.main_frame, text="Save Now (Manual)", command=self.save_handler.handle_save_button_click)
+        self.button_save.grid(row=7, column=0, padx=20, pady=5) 
+        
+        # ÚJ: Auto-save státusz címke
+        self.auto_save_label = customtkinter.CTkLabel(self.main_frame, 
+                                                    text=f"Auto-saving every {self.AUTO_SAVE_INTERVAL_MS // 1000} seconds.", 
+                                                    font=customtkinter.CTkFont(size=10, slant="italic"))
+        self.auto_save_label.grid(row=8, column=0, padx=20, pady=(0, 5))
+        
         # Status label for App messages
         self.status_label = customtkinter.CTkLabel(self.main_frame, text="", font=customtkinter.CTkFont(size=12))
-        self.status_label.grid(row=8, column=0, padx=20, pady=10, sticky="s")
+        self.status_label.grid(row=9, column=0, padx=20, pady=(5, 10), sticky="s")
+
+        # ÚJ: Elindítjuk az automatikus mentési ciklust
+        self._auto_save_loop()
 
 
         # References to secondary windows
@@ -87,8 +102,20 @@ class App(customtkinter.CTk):
         self.weapon_morphing_window = None
         self.gold_window = None
         self.teleport_window = None
-        self.show_settings_window = None # New window reference
+        self.show_settings_window = None 
 
+    def _auto_save_loop(self):
+        """
+        Automatikus mentési ciklus. 
+        Meghívja a mentési funkciót, majd ütemezi a következő futtatást.
+        """
+        # A meglévő mentési logika meghívása (ez kezeli a 'path.json' keresését/kiválasztását is)
+        self.save_handler.handle_save_button_click()
+        
+        # Ütemezzük a következő futtatást a megadott intervallum után
+        self.after(self.AUTO_SAVE_INTERVAL_MS, self._auto_save_loop)
+        
+        
     def show_window(self, window_name):
         """
         Displays a given secondary window.
@@ -100,31 +127,34 @@ class App(customtkinter.CTk):
             # When the "Show Settings" window is opened, the main window does not disappear
             if self.show_settings_window is None or not self.show_settings_window.winfo_exists():
                 self.show_settings_window = ShowSettingsWindow(self, 
-                                                               self.global_selected_character_command,
-                                                               self.global_godmode_status,
-                                                               self.global_left_gauntlet_status,
-                                                               self.global_right_gauntlet_status,
-                                                               self.global_fable2_melee_weapon,
-                                                               self.global_fable2_ranged_weapon,
-                                                               self.global_fable3_all_weapon_status,
-                                                               self.global_gold_amount,
-                                                               self.global_selected_teleport_status)
+                                                            self.global_selected_character_command,
+                                                            self.global_godmode_status,
+                                                            self.global_left_gauntlet_status,
+                                                            self.global_right_gauntlet_status,
+                                                            self.global_fable2_melee_weapon,
+                                                            self.global_fable2_ranged_weapon,
+                                                            self.global_fable3_all_weapon_status,
+                                                            self.global_gold_amount,
+                                                            self.global_selected_teleport_status)
+
+            # Megjeleníti az ablakot, ha be van zárva.
             self.show_settings_window.deiconify()
-            # Place the new window in focus, but the main window remains visible
+            self.show_settings_window.lift()
             self.show_settings_window.focus() 
+
         else:
             # When other windows are opened, hide the main window
             self.withdraw()
             if window_name == "Characters":
                 if self.characters_window is None or not self.characters_window.winfo_exists():
                     self.characters_window = CharacterRootWindow(self, characters_data, self.global_selected_character_command,
-                                                                 self.global_godmode_status, self.global_left_gauntlet_status, self.global_right_gauntlet_status)
+                                                               self.global_godmode_status, self.global_left_gauntlet_status, self.global_right_gauntlet_status)
                 self.characters_window.deiconify()
             elif window_name == "Weapons":
                 if self.weapons_window is None or not self.weapons_window.winfo_exists():
                     self.weapons_window = WeaponRootWindow(self, weapons_data,
-                                                           self.global_fable2_melee_weapon, self.global_fable2_ranged_weapon,
-                                                           self.global_fable3_all_weapon_status)
+                                                             self.global_fable2_melee_weapon, self.global_fable2_ranged_weapon,
+                                                             self.global_fable3_all_weapon_status)
                 self.weapons_window.deiconify()
             elif window_name == "Weapon Morphing":
                 if self.weapon_morphing_window is None or not self.weapon_morphing_window.winfo_exists():
@@ -158,10 +188,22 @@ class App(customtkinter.CTk):
             self.gold_window.withdraw()
         # The show_settings_window does not automatically hide, the user closes it manually
 
+    def _reset_settings_window_priority(self):
+            """
+            Kikapcsolja a 'topmost' állapotot a Show Settings ablakon, 
+            majd nagyon rövid időre kényszeríti a főablakot a fókuszba,
+            hogy helyreállítsa az OS fókuszkezelését.
+            """
+            if self.show_settings_window is not None:
+                # 1. Elveszi az erőszakos prioritást a Show Settings ablakról.
+                self.show_settings_window.attributes("-topmost", False) 
+            
+            # 2. Nagyon rövid időre (1 ms) megpróbálja felemelni a FŐ ABLAKOT.
+            #    Ez a mikroművelet felszabadítja a fókusz-blokkot.
+            self.after(1, self.lift)
+            self.after(1, self.focus_force)
 
 
 if __name__ == "__main__":
     app = App()
     app.mainloop()
-
-

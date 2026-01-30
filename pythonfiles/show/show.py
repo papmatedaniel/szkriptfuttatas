@@ -22,6 +22,7 @@ class ShowSettingsWindow(BaseNavWindow):
         # master_window here is the App instance.
         super().__init__(master_window, "Current settings", width=500, height=400)
         
+        
         # Remove the back button that BaseNavWindow adds by default
         if self.back_button:
             self.back_button.destroy() # Removes the button

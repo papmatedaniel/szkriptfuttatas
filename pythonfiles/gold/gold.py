@@ -27,6 +27,14 @@ class GoldWindow(BaseNavWindow):
             command=self.add_gold
         )
         self.add_gold_button.grid(row=2, column=0, padx=20, pady=10, sticky="ew")
+        
+        # Stop button
+        self.stop_button = customtkinter.CTkButton(
+            self.content_frame,
+            text="Stop",
+            command=self.stop_gold
+        )
+        self.stop_button.grid(row=3, column=0, padx=20, pady=10, sticky="ew")
 
         # Status label
         self.status_label = customtkinter.CTkLabel(
@@ -35,10 +43,10 @@ class GoldWindow(BaseNavWindow):
             font=customtkinter.CTkFont(size=12),
             text_color="grey"
         )
-        self.status_label.grid(row=3, column=0, padx=20, pady=10, sticky="ew")
+        self.status_label.grid(row=4, column=0, padx=20, pady=10, sticky="ew")
 
-        self.content_frame.grid_rowconfigure((0, 1, 2, 3), weight=0) # Fixed size rows for widgets
-        self.content_frame.grid_rowconfigure(4, weight=1) # Last row for padding
+        self.content_frame.grid_rowconfigure((0, 1, 2, 3, 4), weight=0) # Fixed size rows for widgets
+        self.content_frame.grid_rowconfigure(5, weight=1) # Last row for padding
 
 
     def add_gold(self):
@@ -64,3 +72,12 @@ class GoldWindow(BaseNavWindow):
             self.status_label.configure(text_color="red", text=f"Something went wrong: {e}")
             print(f"An error occured while adding gold: {e}")
 
+    def stop_gold(self):
+        """
+        Sets the gold amount to 0.
+        """
+        command = f"Money.Set(GetLocalHero(), 0)"
+        print(f"Mondey set: {command}")
+        self.status_label.configure(text_color="green", text=f"Successfully set gold to 0! Parancs: {command}")
+        self.global_gold_amount.set("0")
+        self.gold_amount_entry.delete(0, customtkinter.END)

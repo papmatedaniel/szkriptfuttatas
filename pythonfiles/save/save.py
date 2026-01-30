@@ -1,38 +1,53 @@
 import os
 import tkinter.filedialog as filedialog
 import json
+# A további modulok importálására nincs szükség, mivel az adatok az __init__ metóduson keresztül érkeznek.
 
 class SaveHandler:
     """
     Handles saving the application settings to a file.
-    Manages the save file path storage in 'path.txjsont'.
+    Manages the save file path storage in 'path.json' and writes Lua commands.
     """
     def __init__(self, app_instance, weapons_data, characters_data, teleport_data):
         self.app = app_instance
         self.weapons_data = weapons_data
         self.characters_data = characters_data
         self.teleport_data = teleport_data
-        self.save_path_file = "jsonfiles/path.json" # JSON file to store the chosen save path
+        
+        # JAVÍTVA: Az útvonal csak 'path.json' lett, hogy a fájl a futtatható EXE mellé mentődjön (így írható).
+        self.save_path_file = "path.json" # JSON file to store the chosen save path
 
     def _get_save_file_path(self):
         """
         Determines the target save file path from JSON.
         Returns the path if found and valid, otherwise None.
         """
+        # Megpróbáljuk beolvasni a 'path.json' fájlt a program futtatási mappájából
         if os.path.exists(self.save_path_file):
-            with open(self.save_path_file, "r") as f:
-                data = json.load(f)
-                path = data.get("save_path", "").strip()
-                if path and os.path.isfile(path):
-                    return path
+            try:
+                with open(self.save_path_file, "r") as f:
+                    data = json.load(f)
+                    path = data.get("save_path", "").strip()
+                    # Ellenőrizzük, hogy a mentési útvonal létezik-e még
+                    if path and os.path.isfile(path):
+                        return path
+            except Exception as e:
+                # Kezeljük a JSON hibát vagy egyéb beolvasási hibát
+                print(f"ERROR: Hiba a {self.save_path_file} beolvasásakor: {e}")
+                pass # Folytassuk, mintha a fájl nem létezne
         return None
 
     def _set_save_file_path(self, path):
         """
         Saves the chosen save file path to path.json.
         """
-        with open(self.save_path_file, "w") as f:
-            json.dump({"save_path": path}, f)
+        # Mentjük az útvonalat a 'path.json' fájlba a program mappájában
+        try:
+            with open(self.save_path_file, "w") as f:
+                json.dump({"save_path": path}, f)
+            print(f"INFO: Mentési útvonal ({path}) elmentve a(z) {self.save_path_file} fájlba.")
+        except Exception as e:
+            print(f"ERROR: Hiba a mentési útvonal mentésekor ({self.save_path_file}): {e}")
 
     def handle_save_button_click(self):
         """
@@ -49,7 +64,7 @@ class SaveHandler:
             )
             if not file_path: # User cancelled the dialog
                 print("Save cancelled.")
-                self.app.status_label.configure(text="Save cancelled.", text_color="orange")
+                # self.app.status_label.configure(text="Save cancelled.", text_color="orange") 
                 return
 
             self._set_save_file_path(file_path) # Save the newly chosen path
@@ -65,7 +80,7 @@ class SaveHandler:
         """
         lines_to_write = []
 
-        # Character
+        # Karakter (Character)
         char_cmd = self.app.global_selected_character_command.get()
         if char_cmd != "None selected":
             # Find the actual command string in characters_data
@@ -86,7 +101,6 @@ class SaveHandler:
                     if found_cmd: 
                         break
             if found_cmd:
-                # lines_to_write.append(f"Debug.ChangePlayerEntity('{found_cmd}')")
                 lines_to_write.append(f"GraphicAppearanceMorph.SetCharacterRecord(QuestManager.HeroEntity, '{found_cmd}')")
 
 
@@ -95,7 +109,6 @@ class SaveHandler:
         if godmode_status == "ON":
             lines_to_write.append(self.characters_data["Main"]["Godmode"]["Godmode ON"])
         elif godmode_status == "OFF":
-            # Only add if it's explicitly inactive and we want to record that
             lines_to_write.append(self.characters_data["Main"]["Godmode"]["Godmode OFF"])
 
 
@@ -132,14 +145,12 @@ class SaveHandler:
             lines_to_write.append(f"Debug.LoadLevel('Fable3', '{tsc1}\\\{tsc2}', '')")
 
 
-
         try:
             with open(file_path, "w") as f:
                 for line in lines_to_write:
                     f.write(line + "\n")
             print(f"Data successfully saved to '{file_path}' file.")
-            self.app.status_label.configure(text_color="green", text=f"Data saved: {os.path.basename(file_path)}")
+            # self.app.status_label.configure(text_color="green", text=f"Data saved: {os.path.basename(file_path)}")
         except Exception as e:
             print(f"Error while saving: {e}")
-            self.app.status_label.configure(text_color="red", text=f"Saving error: {e}")
-
+            # self.app.status_label.configure(text_color="red", text=f"Saving error: {e}")
