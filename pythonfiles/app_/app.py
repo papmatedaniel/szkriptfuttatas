@@ -199,7 +199,7 @@ class App(customtkinter.CTk):
     def secret_callback(self, event):
             """Ez a függvény fut le, ha a Fable III feliratra kattintasz."""
             print("Titkos menü aktiválva!")
-            self.status_label.configure(text="Secret settings unlocked!", text_color="red") # Piros, hogy feltűnőbb legyen
+            self.status_label.configure(text="Secret settings unlocked!", text_color="red")
 
             # Ha még nincs létrehozva az ablak, vagy bezárták (nem létezik)
             if self.secret_window is None or not self.secret_window.winfo_exists():
@@ -209,7 +209,11 @@ class App(customtkinter.CTk):
                     global_secret_command=self.global_selected_secret_command
                 )
             else:
-                self.secret_window.focus()  # Ha már nyitva van, hozza előre
+                # JAVÍTÁS ITT:
+                # Ha az ablak létezik, de el van rejtve (withdraw), akkor először meg kell jeleníteni!
+                self.secret_window.deiconify() 
+                self.secret_window.lift() # Az ablakok tetejére hozza
+                self.secret_window.focus() # Fókuszt ad neki
 
     def _reset_settings_window_priority(self):
             """
