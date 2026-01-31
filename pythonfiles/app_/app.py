@@ -83,7 +83,8 @@ class App(customtkinter.CTk):
         self.save_handler = SaveHandler(self, weapons_data, characters_data, teleport_data, secret_settings_data) 
         
         # Manuális "Save" gomb (átnevezve az egyértelműség kedvéért)
-        self.button_save = customtkinter.CTkButton(self.main_frame, text="Save Now (Manual)", command=self.save_handler.handle_save_button_click)
+        # JAVÍTÁS: A manuális mentésnél jelezzük, hogy ez NEM automata (is_auto_save=False alapértelmezett)
+        self.button_save = customtkinter.CTkButton(self.main_frame, text="Save Now (Manual)", command=lambda: self.save_handler.handle_save_button_click(is_auto_save=False))        
         self.button_save.grid(row=7, column=0, padx=20, pady=5) 
         
         # ÚJ: Auto-save státusz címke

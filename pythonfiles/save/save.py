@@ -15,18 +15,27 @@ class SaveHandler:
         self.secret_data = secret_data
         
         self.save_path_file = "path.json"
-        self.last_saved_content = None # Változásfigyeléshez
+        self.last_saved_content = None 
 
     def _get_save_file_path(self):
-        if os.path.exists(self.save_path_file):
-            try:
+        """
+        Biztonságos útvonal lekérdezés try-except blokkal.
+        """
+        # JAVÍTÁS: Try-except blokk az egész ellenőrzésre
+        try:
+            if os.path.exists(self.save_path_file):
                 with open(self.save_path_file, "r") as f:
                     data = json.load(f)
                     path = data.get("save_path", "").strip()
+                    # Ellenőrizzük, hogy a mentési útvonal létezik-e és fájl-e
                     if path and os.path.isfile(path):
                         return path
-            except Exception as e:
-                print(f"ERROR: Hiba a {self.save_path_file} beolvasásakor: {e}")
+        except Exception as e:
+            # Ha bármi hiba történik (pl. fájl zárolva, jogosultság hiba, sérült json), 
+            # akkor inkább úgy vesszük, mintha nem lenne útvonal.
+            print(f"WARNING: Nem sikerült beolvasni a mentési útvonalat: {e}")
+            return None
+            
         return None
 
     def _set_save_file_path(self, path):
@@ -36,9 +45,21 @@ class SaveHandler:
         except Exception as e:
             print(f"ERROR: Hiba a mentési útvonal mentésekor: {e}")
 
-    def handle_save_button_click(self):
+    def handle_save_button_click(self, is_auto_save=False):
+        """
+        Mentés kezelése.
+        :param is_auto_save: Ha True, akkor NEM nyitunk fájlválasztót, ha nincs fájl.
+        """
         current_save_file = self._get_save_file_path()
+
         if current_save_file is None:
+            # KRITIKUS JAVÍTÁS: 
+            # Ha ez egy automatikus mentés, és nincs fájl kiválasztva, akkor NE csináljunk semmit!
+            # Ne nyissunk ablakot, mert az végtelen ciklust okoz.
+            if is_auto_save:
+                return
+
+            # Csak akkor kérdezünk rá, ha a felhasználó kattintott a gombra (Manual save)
             file_path = filedialog.asksaveasfilename(
                 defaultextension=".lua",
                 filetypes=[("Lua files", "*.lua")],
@@ -92,6 +113,7 @@ class SaveHandler:
         # Teleport
         teleport_status_command = self.app.global_selected_teleport_status.get()
         if teleport_status_command != "None selected":
+            # Windows path separator fix
             tsc1, tsc2 = teleport_status_command.split("\\")
             lines_to_write.append(fr"Debug.LoadLevel('Fable3', '{tsc1}\\{tsc2}', '')")
 
@@ -100,24 +122,26 @@ class SaveHandler:
         if secret_cmd != "None selected":
             lines_to_write.append(f"Debug.ChangePlayerEntity('{secret_cmd}')")
 
-        # --- OPTIMALIZÁLÁS: Csak akkor mentünk, ha változott valami ---
+        # Change Detection
         current_content = "\n".join(lines_to_write)
         if current_content == self.last_saved_content:
-            return # Nem változott semmi, nem írunk a fájlba
+            return 
 
-        # --- ATOMOS MENTÉS: .tmp fájl használata ---
+        # Atomic Save
         temp_path = file_path + ".tmp"
         try:
             with open(temp_path, "w") as f:
                 f.write(current_content + "\n")
                 f.flush()
-                os.fsync(f.fileno()) # Biztosítjuk, hogy kiíródjon a lemezre
+                os.fsync(f.fileno())
             
-            # Villámgyors csere az eredeti fájlra
             os.replace(temp_path, file_path)
             self.last_saved_content = current_content
             print(f"Data successfully saved (atomically) to '{file_path}'")
         except Exception as e:
             print(f"Error while saving: {e}")
             if os.path.exists(temp_path):
-                os.remove(temp_path)
+                try:
+                    os.remove(temp_path)
+                except:
+                    pass
