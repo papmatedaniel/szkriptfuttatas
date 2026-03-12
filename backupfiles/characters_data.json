@@ -1,0 +1,89 @@
+{
+    "Main": {
+        "Godmode":{
+            "Godmode ON": "Debug.SetHeroGodMode( true )",
+            "Godmode OFF": "Debug.SetHeroGodMode( false )"
+        },
+        "Gauntlets": {
+            "Hide right gauntlet": "Debug.SetHeroWearingGauntletOfType('', EHand.HAND_RIGHT)",
+            "Hide left gauntlet": "Debug.SetHeroWearingGauntletOfType('', EHand.HAND_LEFT)"
+        }
+
+    },
+    "Heroes": {
+        "Male": "CreatureHero",
+        "Female": "CreatureHeroFemale"
+    },
+    "Npc": {
+            "Theresa": "CreatureVillagerScriptedTheresa",
+            "Logan": "CreatureVillagerScriptedLogan",
+            "Reaver": "ReaverTemplate",
+            "Elise": "CreatureVillagerElise",
+            "Elliot": "CreatureVillagerElliot",
+            "Ben Finn": "CreatureVillagerScriptedBennFinn",
+            "Swift": "CreatureVillagerScriptedSwift",
+            "Sir Walter": "CreatureVillagerScriptedSirWalterBase",
+            "Kalin": "CreatureVillagerScriptedKalin",
+            "Page": "CreatureVillagerScriptedPage",
+            "Page Masked Disguise": "CreatureVillagerScriptedPageMasked",
+            "Page Unmasked Disguise": "CreatureVillagerScriptedPageUnMasked",
+            "Boulder": "CreatureVillagerScriptedBoulder",
+            "Saker": "CreatureVillagerScriptedSaker",
+            "Veronica": "CreatureVillagerVeronica",
+            "Vincent": "CreatureVillagerVincent",
+            "Boy": "CreatureVillagerHerosSon",
+            "Girl": "CreatureVillagerHerosDaughter",
+            "Male Whore": "CreatureVillagerWhoreMale",
+            "Female Whore": "CreatureVillagerWhoreFemale",
+            "Male Noble": "CreatureVillagerPoshMale",
+            "Female Noble": "CreatureVillagerPoshFemale"
+        },
+        "Soldiers": {
+            "Soldier": "CreatureSoldier",
+            "Elite Soldier": "CreatureSoldierElite",
+            "Logan's Soldier": "CreatureLoganSoldier",
+            "Logan's Elite Soldier": "CreatureLoganSoldierElite",
+            "Logan's Pistolier Soldier": "CreatureLoganSoldierPistolier",
+            "Logan's Grenadier Soldier": "CreatureLoganLoganSoldierGrenadier",
+            "Basic Melee Renegade": "CreatureRenegadeBasicMelee",
+            "Basic Ranged Renegade": "CreatureRenegadeBasicRanged",
+            "Elite Renegade": "CreatureRenegadeElite",
+            "Super Elite Renegade": "CreatureRenegadeSuperElite",
+            "Renegade Leader Boss Captain Saker": "CreatureRenegadeLeaderBossCaptainSaker",
+            "Renegade Leader": "CreatureRenegadeLeader",
+            "Elite Renegade Leader": "CreatureRenegadeEliteLeader"
+        },
+        "Creatures": {
+            "Hobbes": {
+                "Hobbe": "CreatureHobbe",
+                "Ambusher Hobbe": "CreatureHobbeAmbusher",
+                "Elite Ambusher Hobbe": "CreatureHobbeAmbusherElite",
+                "Indoor Ambusher Hobbe": "CreatureHobbeIndoorAmbusher",
+                "Elite Indoor Ambusher Hobbe": "CreatureHobbeIndoorAmbusherElite",
+                "Elite Sniper Hobbe": "CreatureHobbeEliteSniper",
+                "Elite Hobbe": "CreatureHobbeElite",
+                "Caster Hobbe": "CreatureHobbeCaster",
+                "Elite Caster Hobbe": "CreatureHobbeEliteCaster",
+                "Skeleton Hobbe": "CreatureHobbeSkeleton",
+                "Elite Skeleton Hobbe": "CreatureHobbeEliteSkeleton",
+                "Skeleton Boss Hobbe": "CreatureHobbeBossSkeleton"
+            },
+            "Wolves": {
+                "Wolf": "CreatureWolf",
+                "Hollow Wolf": "CreatureHollowWolf"
+            },
+            "Balverines": {
+                "Balverine": "CreatureBalverine",
+                "Blooded Balverine": "CreatureBalverineBlooded",
+                "White Balverine": "CreatureBalverineSire"
+            },
+            "Aurora": {
+                "Sand Fury": "CreatureDervish",
+                "Minion": "CreatureMinionMelee",
+                "Sentinel": "CreatureSentinel"
+            },
+            "Extra": {
+                "Colin": "CreatureRoboMinion"
+        }
+    }
+}

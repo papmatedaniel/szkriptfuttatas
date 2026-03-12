@@ -1,0 +1,7 @@
+-külön json fileba raktam a characters, weapon data-t
+-elkezdtem filokra szedni osztályrészenként a filokat
+-következő feladat:
+    -  nevek fixálása, hogy tényleg az legyen a neve ami
+    -  kód megértése
+    -  ismétlődő rések átstruktúrálása
+    -  teleport rootmenü/almenü/helyek létrehozása
