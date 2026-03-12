@@ -75,6 +75,10 @@ class GenericRootWindow(BaseNavWindow):
         Displays the selected category window using the configuration map.
         This method now dynamically builds the parameter list for the child window.
         """
+        # ÚJ: Mentjük a jelenlegi Root Window pozícióját az App-ba, mielőtt elrejtjük
+        if hasattr(self.master_window, 'update_shared_position'):
+            self.master_window.update_shared_position(self)
+
         self.withdraw()  # Hides the current window
 
         # Get configuration for the selected category from the window map
@@ -107,6 +111,10 @@ class GenericRootWindow(BaseNavWindow):
             
             # Store the new instance
             self.child_windows[category_name] = window_instance
+        
+        # ÚJ: Alkalmazzuk a mentett közös pozíciót az új ablakra megjelenítés előtt
+        if hasattr(self.master_window, 'shared_position'):
+            window_instance.geometry(self.master_window.shared_position)
         
         # Always bring the window to the front
         window_instance.deiconify()

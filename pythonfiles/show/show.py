@@ -1,6 +1,6 @@
 import customtkinter
 from pythonfiles.app_.basenav_window import BaseNavWindow
-from pythonfiles.app_.important import weapons_data, characters_data
+from pythonfiles.app_.important import weapons_data, characters_data, weapon_morphing_data
 
 
 class ShowSettingsWindow(BaseNavWindow):
@@ -16,20 +16,20 @@ class ShowSettingsWindow(BaseNavWindow):
                  global_fable2_ranged_weapon,
                  global_fable3_all_weapon_status,
                  global_gold_amount,
-                 global_teleport_status):
+                 global_teleport_status,
+                 global_morph_vars):
 
-        # ShowSettingsWindow does NOT have a back_button, so it uses BaseNavWindow's default height.
-        # master_window here is the App instance.
-        super().__init__(master_window, "Current settings", width=500, height=400)
+        # Alapértelmezett magasság (mint az eredetinél)
+        self.base_height = 450
+        self.expanded_height = 750
         
+        super().__init__(master_window, "Current settings", width=500, height=self.base_height)
         
-        # Remove the back button that BaseNavWindow adds by default
         if self.back_button:
-            self.back_button.destroy() # Removes the button
-        # The content_frame can now occupy the entire window space, except for padding
-        self.grid_rowconfigure(0, weight=1) # content_frame is in row 0
-        self.grid_rowconfigure(1, weight=0) # No back button row
+            self.back_button.destroy() 
 
+        self.grid_rowconfigure(0, weight=1) 
+        self.grid_rowconfigure(1, weight=0) 
 
         self.label.configure(text="Current set values:")
         self.label.grid(row=0, column=0, padx=20, pady=10, sticky="w")
@@ -44,8 +44,9 @@ class ShowSettingsWindow(BaseNavWindow):
         self.global_fable3_all_weapon_status = global_fable3_all_weapon_status
         self.global_gold_amount = global_gold_amount
         self.global_teleport_status = global_teleport_status
+        self.global_morph_vars = global_morph_vars
 
-        # Labels for displaying settings
+        # Eredeti beállítások Label-jei (Row 1-9)
         self.character_label = customtkinter.CTkLabel(self.content_frame, text="")
         self.character_label.grid(row=1, column=0, padx=20, pady=5, sticky="w")
 
@@ -73,104 +74,123 @@ class ShowSettingsWindow(BaseNavWindow):
         self.teleport_status_label = customtkinter.CTkLabel(self.content_frame, text="")
         self.teleport_status_label.grid(row=9, column=0, padx=20, pady=5, sticky="w")
 
-        # Empty row at the end for padding
-        self.content_frame.grid_rowconfigure(10, weight=1)
+        # --- ÚJ: LENYITHATÓ RÉSZ ---
+        self.is_morph_visible = False
+        self.morph_button = customtkinter.CTkButton(self.content_frame, text="▼ Show Weapon Morphing", 
+                                                   command=self.toggle_morph_visibility,
+                                                   fg_color="gray25", hover_color="gray35")
+        self.morph_button.grid(row=10, column=0, padx=20, pady=10, sticky="w")
 
-        # Register update function on variable changes
-        self.global_selected_character_command.trace_add("write", self.update_display)
-        self.global_godmode_status.trace_add("write", self.update_display)
-        self.global_left_gauntlet_status.trace_add("write", self.update_display)
-        self.global_right_gauntlet_status.trace_add("write", self.update_display)
-        self.global_fable2_melee_weapon.trace_add("write", self.update_display)
-        self.global_fable2_ranged_weapon.trace_add("write", self.update_display)
-        self.global_fable3_all_weapon_status.trace_add("write", self.update_display)
-        self.global_gold_amount.trace_add("write", self.update_display)
-        self.global_teleport_status.trace_add("write", self.update_display)
+        # Morphing label-ek (alapból nincsenek grid-elve)
+        self.morph_labels = {}
+        row_idx = 11
+        for category in self.global_morph_vars.keys():
+            lbl = customtkinter.CTkLabel(self.content_frame, text="")
+            self.morph_labels[category] = lbl
+            row_idx += 1
 
-        self.update_display() # Initial display
+        self.content_frame.grid_rowconfigure(20, weight=1)
+
+        # Traces
+        vars_to_trace = [
+            global_selected_character_command, global_godmode_status,
+            global_left_gauntlet_status, global_right_gauntlet_status,
+            global_fable2_melee_weapon, global_fable2_ranged_weapon,
+            global_fable3_all_weapon_status, global_gold_amount,
+            global_teleport_status
+        ]
+        for v in vars_to_trace:
+            v.trace_add("write", self.update_display)
+        
+        for v in self.global_morph_vars.values():
+            v.trace_add("write", self.update_display)
+
+        self.update_display()
+
+    def toggle_morph_visibility(self):
+        """Kezeli a morphing adatok megjelenítését/elrejtését és az ablak átméretezését."""
+        if not self.is_morph_visible:
+            # Megjelenítés
+            self.is_morph_visible = True
+            self.morph_button.configure(text="▲ Hide Weapon Morphing")
+            self.geometry(f"500x{self.expanded_height}")
+            
+            row_idx = 11
+            for lbl in self.morph_labels.values():
+                lbl.grid(row=row_idx, column=0, padx=20, pady=2, sticky="w")
+                row_idx += 1
+        else:
+            # Elrejtés
+            self.is_morph_visible = False
+            self.morph_button.configure(text="▼ Show Weapon Morphing")
+            self.geometry(f"500x{self.base_height}")
+            
+            for lbl in self.morph_labels.values():
+                lbl.grid_forget()
+        
+        self.update_display()
 
     def update_display(self, *args):
-        """
-        Updates the settings displayed in the window based on global variables.
-        """
-        # Character
+        if not self.winfo_exists(): return
+
+        # Karakter keresés (eredeti logika)
         char_cmd = self.global_selected_character_command.get()
         display_char = "None selected"
         if char_cmd != "None selected":
-            # Find the display name based on the command
             for category, sub_data in characters_data.items():
                 if isinstance(sub_data, dict):
                     for name, cmd in sub_data.items():
-                        if isinstance(cmd, dict): # E.g., Creatures category
+                        if isinstance(cmd, dict):
                             for sub_name, sub_cmd in cmd.items():
                                 if sub_cmd == char_cmd:
                                     display_char = sub_name
                                     break
-                            if display_char != "None selected":
-                                break
                         elif cmd == char_cmd:
                             display_char = name
                             break
-                    if display_char != "None selected":
-                        break
+                    if display_char != "None selected": break
+        
         self.character_label.configure(text=f"Character: {display_char}")
-
-        # Godmode
-        godmode_status = self.global_godmode_status.get()
-        self.godmode_label.configure(text=f"Godmode: {godmode_status}")
-
-        # Gauntlets
+        self.godmode_label.configure(text=f"Godmode: {self.global_godmode_status.get()}")
+        
         left_gauntlet_status = "hidden" if self.global_left_gauntlet_status.get() else "Untouched"
         right_gauntlet_status = "hidden" if self.global_right_gauntlet_status.get() else "Untouched"
         self.left_gauntlet_label.configure(text=f"Left Gauntlet: {left_gauntlet_status}")
         self.right_gauntlet_label.configure(text=f"Right gauntlet: {right_gauntlet_status}")
 
-        # Fable2 melee weapon
-        melee_weapon_cmd = self.global_fable2_melee_weapon.get()
+        # Fegyverek (eredeti logika)
+        melee_cmd = self.global_fable2_melee_weapon.get()
         display_melee = "None selected"
-        if melee_weapon_cmd != "None selected" and "Melee" in weapons_data["Fable 2"]:
+        if melee_cmd != "None selected" and "Melee" in weapons_data["Fable 2"]:
             for name, cmd in weapons_data["Fable 2"]["Melee"].items():
-                if cmd == melee_weapon_cmd:
+                if cmd == melee_cmd:
                     display_melee = name
                     break
         self.fable2_melee_label.configure(text=f"Fable 2 Melee Weapon: {display_melee}")
 
-        # Fable2 ranged weapon
-        ranged_weapon_cmd = self.global_fable2_ranged_weapon.get()
+        ranged_cmd = self.global_fable2_ranged_weapon.get()
         display_ranged = "None selected"
-        if ranged_weapon_cmd != "None selected" and "Ranged" in weapons_data["Fable 2"]:
+        if ranged_cmd != "None selected" and "Ranged" in weapons_data["Fable 2"]:
             for name, cmd in weapons_data["Fable 2"]["Ranged"].items():
-                if cmd == ranged_weapon_cmd:
+                if cmd == ranged_cmd:
                     display_ranged = name
                     break
         self.fable2_ranged_label.configure(text=f"Fable 2 Ranged Weapon: {display_ranged}")
 
-        # Fable3 all weapons
-        fable3_all_weapon_status = self.global_fable3_all_weapon_status.get()
-        display_fable3_all = "inactive"
-        if fable3_all_weapon_status == "active":
-            display_fable3_all = "All weapons added"
-        self.fable3_all_weapon_label.configure(text=f"Fable 3 all weapons: {display_fable3_all}")
+        f3_all = "All weapons added" if self.global_fable3_all_weapon_status.get() == "active" else "inactive"
+        self.fable3_all_weapon_label.configure(text=f"Fable 3 all weapons: {f3_all}")
 
-        # Gold amount
-        gold_amount = self.global_gold_amount.get()
-        self.gold_amount_label.configure(text=f"Gold amount: {gold_amount}")
-
-        # Teleport
+        self.gold_amount_label.configure(text=f"Gold amount: {self.global_gold_amount.get()}")
         self.teleport_status_label.configure(text=f"Teleport target: {self.global_teleport_status.get()}")
 
-
-        # teleport_cmd = self.global_teleport_status.get()
-        # display_teleport = "None selected"
-
-        # if teleport_cmd != "None selected":
-        #     # Végigmegyünk a teleport célpontok struktúráján
-        #     for region, locations in teleport_data.items():
-        #         if isinstance(locations, dict):
-        #             for location_name, location_cmd in locations.items():
-        #                 if location_cmd == teleport_cmd:
-        #                     display_teleport = location_name
-        #                     break
-        #             if display_teleport != "None selected":
-        #                 break
-        # self.teleport_status_label.configure(text=f"Teleport target: {display_teleport}")
+        # Morph adatok frissítése (csak ha láthatóak, vagy ha követni akarjuk a változást)
+        for category, var in self.global_morph_vars.items():
+            current_val = var.get()
+            display_val = "None selected"
+            if current_val != "None selected":
+                category_data = weapon_morphing_data.get(category, {})
+                for name, cmd in category_data.items():
+                    if cmd == current_val:
+                        display_val = name
+                        break
+            self.morph_labels[category].configure(text=f"{category}: {display_val}")

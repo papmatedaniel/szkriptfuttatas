@@ -21,18 +21,14 @@ class SaveHandler:
         """
         Biztonságos útvonal lekérdezés try-except blokkal.
         """
-        # JAVÍTÁS: Try-except blokk az egész ellenőrzésre
         try:
             if os.path.exists(self.save_path_file):
                 with open(self.save_path_file, "r") as f:
                     data = json.load(f)
                     path = data.get("save_path", "").strip()
-                    # Ellenőrizzük, hogy a mentési útvonal létezik-e és fájl-e
                     if path and os.path.isfile(path):
                         return path
         except Exception as e:
-            # Ha bármi hiba történik (pl. fájl zárolva, jogosultság hiba, sérült json), 
-            # akkor inkább úgy vesszük, mintha nem lenne útvonal.
             print(f"WARNING: Nem sikerült beolvasni a mentési útvonalat: {e}")
             return None
             
@@ -53,13 +49,9 @@ class SaveHandler:
         current_save_file = self._get_save_file_path()
 
         if current_save_file is None:
-            # KRITIKUS JAVÍTÁS: 
-            # Ha ez egy automatikus mentés, és nincs fájl kiválasztva, akkor NE csináljunk semmit!
-            # Ne nyissunk ablakot, mert az végtelen ciklust okoz.
             if is_auto_save:
                 return
 
-            # Csak akkor kérdezünk rá, ha a felhasználó kattintott a gombra (Manual save)
             file_path = filedialog.asksaveasfilename(
                 defaultextension=".lua",
                 filetypes=[("Lua files", "*.lua")],
@@ -113,7 +105,6 @@ class SaveHandler:
         # Teleport
         teleport_status_command = self.app.global_selected_teleport_status.get()
         if teleport_status_command != "None selected":
-            # Windows path separator fix
             tsc1, tsc2 = teleport_status_command.split("\\")
             lines_to_write.append(fr"Debug.LoadLevel('Fable3', '{tsc1}\\{tsc2}', '')")
 
@@ -121,6 +112,21 @@ class SaveHandler:
         secret_cmd = self.app.global_selected_secret_command.get()
         if secret_cmd != "None selected":
             lines_to_write.append(f"Debug.ChangePlayerEntity('{secret_cmd}')")
+
+        # ÚJ RÉSZ: Weapon Morphing
+        # Végigmegyünk a szótárban tárolt összes StringVar-on
+        if hasattr(self.app, 'global_morph_vars'):
+            # Csak akkor foglalkozunk a morphokkal, ha a checkbox be van pipálva
+            if self.app.global_reset_morphs.get():
+                # 1. Először beírjuk a reset parancsot
+                lines_to_write.append("Debug.SetPrimaryMesh(-1)")
+                
+                # 2. Utána beírjuk az összes többi választott morph parancsot
+                for var in self.app.global_morph_vars.values():
+                    morph_cmd = var.get()
+                    if morph_cmd != "None selected":
+                        lines_to_write.append(morph_cmd)
+            # Ha nincs bepipálva (False), az 'else' ág hiánya miatt semmi sem kerül a lines_to_write listába
 
         # Change Detection
         current_content = "\n".join(lines_to_write)

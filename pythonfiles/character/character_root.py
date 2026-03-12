@@ -25,7 +25,7 @@ class CharacterRootWindow(GenericRootWindow):
                 "constructor_args": ['self', 'category_data', 'global_godmode_status', 'global_left_gauntlet_status', 'global_right_gauntlet_status'],
                 "sync_radio": False
             },
-            "Character": {
+            "Model": {
                 "class": CharacterCategoryWindow,   # <--- ITT használjuk az új class-t
                 "constructor_args": ['self', 'category_data', 'global_selected_character_command'],
                 "sync_radio": False
