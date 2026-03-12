@@ -1,6 +1,1 @@
 Debug.SetHeroGodMode( false )
-Debug.SetPrimaryMesh(-1)
-Debug.WieldWeapon(0)
-Debug.SetPrimaryMesh(9)
-Debug.SetPrimaryColour(-1)
-Debug.SetParticleEffect(-1)
