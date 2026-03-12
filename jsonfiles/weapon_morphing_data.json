@@ -1,0 +1,67 @@
+{ 
+    "Weapon Type": {
+        "Sword": "Debug.WieldWeapon(0)",
+        "Hammer": "Debug.WieldWeapon(1)",
+        "Pistol": "Debug.WieldWeapon(2)",
+        "Rifle": "Debug.WieldWeapon(3)"
+    },
+    "Primary Style": {
+        "Base": "Debug.SetPrimaryMesh(9)",
+        "Auroran": "Debug.SetPrimaryMesh(0)",
+        "Crystal": "Debug.SetPrimaryMesh(1)",
+        "Evil 1": "Debug.SetPrimaryMesh(2)",
+        "Evil 2": "Debug.SetPrimaryMesh(3)",
+        "Good 1": "Debug.SetPrimaryMesh(4)",
+        "Good 2": "Debug.SetPrimaryMesh(5)",
+        "Intricate": "Debug.SetPrimaryMesh(6)",
+        "Organic": "Debug.SetPrimaryMesh(7)",
+        "Reaver": "Debug.SetPrimaryMesh(8)"
+    },
+    "Hilt Style": {
+        "Base": "Debug.SetSecondaryMesh(4)",
+        "Auroran": "Debug.SetSecondaryMesh(0)",
+        "Spell": "Debug.SetSecondaryMesh(1)",
+        "Bone": "Debug.SetSecondaryMesh(2)",
+		"Royal": "Debug.SetSecondaryMesh(3)"
+    },
+    "Primary Colour": {
+        "Remove Colour": "Debug.SetPrimaryColour(-1)",
+        "Metallic Red": "Debug.SetPrimaryColour(0)",
+        "Silver": "Debug.SetPrimaryColour(1)",
+        "Metallic Black": "Debug.SetPrimaryColour(2)",
+        "Metallic Green": "Debug.SetPrimaryColour(3)",
+        "Steel": "Debug.SetPrimaryColour(4)",
+        "Gold": "Debug.SetPrimaryColour(5)",
+        "Metallic Purple": "Debug.SetPrimaryColour(6)",
+        "Copper": "Debug.SetPrimaryColour(7)",
+        "Bronze": "Debug.SetPrimaryColour(8)"
+    },
+    "Secondary Colour": {
+        "Remove Colour": "Debug.SetForegroundColour(-1)",
+        "Metallic Red": "Debug.SetForegroundColour(0)",
+        "Silver": "Debug.SetForegroundColour(1)",
+        "Metallic Black": "Debug.SetForegroundColour(2)",
+        "Metallic Green": "Debug.SetForegroundColour(3)",
+        "Steel": "Debug.SetForegroundColour(4)",
+        "Gold": "Debug.SetForegroundColour(5)",
+        "Metallic Purple": "Debug.SetForegroundColour(6)",
+        "Copper": "Debug.SetForegroundColour(7)",
+        "Bronze": "Debug.SetForegroundColour(8)"
+    },
+    "Particle Effect": {
+        "Remove Particle Effect": "Debug.SetParticleEffect(-1)",
+        "Lightning": "Debug.SetParticleEffect(0)",
+        "Fire": "Debug.SetParticleEffect(1)",
+        "Shadow": "Debug.SetParticleEffect(2)",
+        "Holy": "Debug.SetParticleEffect(3)",
+        "Blood": "Debug.SetParticleEffect(4)",
+        "Ethereal": "Debug.SetParticleEffect(5)",
+        "Golden": "Debug.SetParticleEffect(6)",
+        "Poison": "Debug.SetParticleEffect(7)"
+    },
+    "Weapon Size": {
+        "Small": "Debug.SetWeaponSize(0)",
+        "Medium": "Debug.SetWeaponSize(1)",
+        "Large": "Debug.SetWeaponSize(2)"
+    }
+}

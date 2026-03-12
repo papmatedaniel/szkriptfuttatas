@@ -1,0 +1,54 @@
+{
+    "Main": {
+        "Godmode":{
+            "Godmode ON": "Debug.SetHeroGodMode( true )",
+            "Godmode OFF": "Debug.SetHeroGodMode( false )"
+        },
+        "Gauntlets": {
+            "Hide right gauntlet": "Debug.SetHeroWearingGauntletOfType('', EHand.HAND_RIGHT)",
+            "Hide left gauntlet": "Debug.SetHeroWearingGauntletOfType('', EHand.HAND_LEFT)"
+        }
+
+    },
+    "Model": {
+        "Hero": {
+                "Male Hero": "Debug.ChangePlayerEntity('CreatureHero')",
+                "Female Hero": "Debug.ChangePlayerEntity('CreatureHeroFemale')"
+        },
+        "Unique": {
+                "Theresa": "Theresa",
+                "Mark": "Mark",
+                "Jim": "Jim",
+                "Lesley": "Lesley",
+                "Elliot": "Elliot",
+                "Max": "Max",
+                "Sam": "Sam",
+                "Brian": "Brian"
+            },
+            "Villager": {
+                "Samuel": "Samuel",
+                "Laszlo": "Laszlo",
+                "Gerald": "Gerald",
+                "Horace": "Horace",
+                "Jacob": "Jacob",
+                "Rhys": "Rhys",
+                "Pinch": "Pinch",
+                "Bernard": "Bernard",
+                "Albus": "Albus",
+                "Linda": "Linda",
+                "Geraldine": "Geraldine",
+                "Patsy": "Patsy",
+                "Wilma": "Wilma"
+            },
+            "Noble": {
+                "Lambert": "Lambert",
+                "Vincent": "Vincent",
+                "Veronica": "Veronica",
+                "Muriel": "Muriel"
+            },
+            "Mercenary": {
+                "Lemmy": "Lemmy",
+                "Vince": "Vince"
+            }
+    }
+}
