@@ -1,3 +1,7 @@
 path.json
 .source
 venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
