@@ -46,14 +46,14 @@ class WeaponsSelectionWindow(BaseNavWindow):
             radiobutton.grid(row=1, column=0, pady=5, padx=20, sticky="w")
             
             # Deactivation button for Fable 3 "All Weapons"
-            self.deactivate_button = customtkinter.CTkButton(
-                self.content_frame,
-                text="Stop", # Changed text for Fable 3
-                command=self.deactivate_weapon_event
-            )
-            self.deactivate_button.grid(row=2, column=0, pady=20, padx=20, sticky="ew")
+            # self.deactivate_button = customtkinter.CTkButton(
+            #     self.content_frame,
+            #     text="Stop", # Changed text for Fable 3
+            #     command=self.deactivate_weapon_event
+            # )
+            # self.deactivate_button.grid(row=2, column=0, pady=20, padx=20, sticky="ew")
 
-            last_row = 3 # Label is row 0, radio button is row 1, deactivate button is row 2
+            last_row = 2 # Label is row 0, radio button is row 1, deactivate button is row 2
             
         else: # Fable 2 weapons
             self.radio_var = customtkinter.StringVar(value="None selected") # Default value
@@ -97,14 +97,14 @@ class WeaponsSelectionWindow(BaseNavWindow):
                 last_row = row_offset
             
             # Deactivation button for Fable 2 weapons (melee/ranged)
-            self.deactivate_button = customtkinter.CTkButton(
-                self.content_frame,
-                text="Stop", 
-                command=self.deactivate_weapon_event
-            )
+            # self.deactivate_button = customtkinter.CTkButton(
+            #     self.content_frame,
+            #     text="Stop", 
+            #     command=self.deactivate_weapon_event
+            # )
             # Place the deactivate button below other elements
-            self.deactivate_button.grid(row=last_row, column=0, pady=20, padx=20, sticky="ew", columnspan=2 if num_options > 8 else 1)
-            last_row += 1 # Increment last_row for the status label
+            # self.deactivate_button.grid(row=last_row, column=0, pady=20, padx=20, sticky="ew", columnspan=2 if num_options > 8 else 1)
+            # last_row += 1 # Increment last_row for the status label
 
         self.selected_label = customtkinter.CTkLabel(
             self.content_frame,

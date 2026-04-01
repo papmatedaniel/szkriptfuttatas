@@ -30,7 +30,6 @@ class TeleportRootWindow(GenericRootWindow):
             title="Teleport categories",
             data=teleport_data,
             window_map=window_map,
-            deactivate_button_command=self.deactivate_teleport_selection,
             label_text="Choose your teleport!"
         )
 

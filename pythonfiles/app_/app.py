@@ -1,4 +1,7 @@
 import customtkinter
+import ctypes
+import os
+from pythonfiles.app_.resource_util import get_resource_path
 from pythonfiles.app_.basenav_window import SimpleInfoPage
 from pythonfiles.gold.gold import GoldWindow
 from pythonfiles.save.save import SaveHandler
@@ -12,6 +15,13 @@ from pythonfiles.secret_settings.secret_menu_root import SecretRootWindow
 # ÚJ: Az új weapon morphing root ablak importálása
 from pythonfiles.weapon_morphing.weapon_morphing_root import WeaponMorphingRootWindow
 
+
+try:
+    myappid = 'fable3.menu.v1' 
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
+except Exception:
+    pass
+
 class App(customtkinter.CTk):
     """
     The main application class that handles the main window and navigation.
@@ -23,7 +33,21 @@ class App(customtkinter.CTk):
     def __init__(self):
         super().__init__()
 
-        self.title("Fable III Menu")
+        self.title("Fable 3 Menu")
+        icon_path = get_resource_path('assets/icon.ico')
+        try:
+            # Ez állítja be az ablak sarkában és a tálcán megjelenő ikont
+            self.iconbitmap(icon_path)
+        except Exception as e:
+            print(f"Ikon betöltési hiba: {e}")
+
+        cursor_path = get_resource_path('assets/my_cursor.cur')
+        try:
+            # Windows alatt a @ jellel kell kezdeni az útvonalat saját fájlnál
+            self.configure(cursor=f"@{cursor_path}")
+        except Exception as e:
+            print(f"Nem sikerült betölteni az egyedi kurzort: {e}")
+            
         app_width = 400
         app_height = 580 # Megnövelt méret az új címkének
         # Set window position to the center of the screen
@@ -92,26 +116,26 @@ class App(customtkinter.CTk):
         self.button_gold.grid(row=5, column=0, padx=20, pady=10)
         
         # "Show Settings" button
-        self.button_show_settings = customtkinter.CTkButton(self.main_frame, text="Show current settings", command=lambda: self.show_window("Show Settings"))
-        self.button_show_settings.grid(row=6, column=0, padx=20, pady=10)
+        # self.button_show_settings = customtkinter.CTkButton(self.main_frame, text="Show current settings", command=lambda: self.show_window("Show Settings"))
+        # self.button_show_settings.grid(row=6, column=0, padx=20, pady=10)
 
         # Initialize SaveHandler
         self.save_handler = SaveHandler(self, weapons_data, characters_data, teleport_data, secret_settings_data)
         
         # Manuális "Save" gomb (átnevezve az egyértelműség kedvéért)
         # JAVÍTÁS: A manuális mentésnél jelezzük, hogy ez NEM automata (is_auto_save=False alapértelmezett)
-        self.button_save = customtkinter.CTkButton(self.main_frame, text="Save Now (Manual)", command=lambda: self.save_handler.handle_save_button_click(is_auto_save=False))
-        self.button_save.grid(row=7, column=0, padx=20, pady=5)
+        # self.button_save = customtkinter.CTkButton(self.main_frame, text="Save Now (Manual)", command=lambda: self.save_handler.handle_save_button_click(is_auto_save=False))
+        # self.button_save.grid(row=7, column=0, padx=20, pady=5)
         
         # ÚJ: Auto-save státusz címke
         self.auto_save_label = customtkinter.CTkLabel(self.main_frame, 
                                                     text=f"Auto-saving every {self.AUTO_SAVE_INTERVAL_MS // 1000} seconds.", 
                                                     font=customtkinter.CTkFont(size=10, slant="italic"))
-        self.auto_save_label.grid(row=8, column=0, padx=20, pady=(0, 5))
+        self.auto_save_label.grid(row=6, column=0, padx=20, pady=(0, 5))
         
         # Status label for App messages
         self.status_label = customtkinter.CTkLabel(self.main_frame, text="", font=customtkinter.CTkFont(size=12))
-        self.status_label.grid(row=9, column=0, padx=20, pady=(5, 10), sticky="s")
+        self.status_label.grid(row=7, column=0, padx=20, pady=(5, 10), sticky="s")
 
         # A global_morph_vars szótár mellé/fölé:
         self.global_reset_morphs = customtkinter.BooleanVar(value=False)
@@ -129,17 +153,27 @@ class App(customtkinter.CTk):
         self.show_settings_window = None
         self.secret_window = None
 
-    def _auto_save_loop(self):
-        """
-        Automatikus mentési ciklus. 
-        Meghívja a mentési funkciót, majd ütemezi a következő futtatást.
-        """
-        # A meglévő mentési logika meghívása (ez kezeli a 'path.json' keresését/kiválasztását is)
-        self.save_handler.handle_save_button_click()
-        
-        # Ütemezzük a következő futtatást a megadott intervallum után
-        self.after(self.AUTO_SAVE_INTERVAL_MS, self._auto_save_loop)
+        self.protocol("WM_DELETE_WINDOW", self.on_closing)
 
+    def on_closing(self):
+        self.save_handler.stop_all_timers()
+        if hasattr(self, '_auto_save_id'):
+            self.after_cancel(self._auto_save_id)
+        self.destroy()
+        # Ez a sor fogja garantáltan lelőni a terminálban lógó folyamatot:
+        os._exit(0)
+
+    def _auto_save_loop(self):
+            """
+            Automatikus mentési ciklus. 
+            Meghívja a mentési funkciót, majd ütemezi a következő futtatást.
+            """
+            # A mentési logika hívása (is_auto_save=True, hogy ne ugorjon fel ablak hiba esetén)
+            self.save_handler.handle_save_button_click(is_auto_save=True)
+            
+            # ÚJ: Elmentjük az időzítő ID-ját a self._auto_save_id változóba
+            self._auto_save_id = self.after(self.AUTO_SAVE_INTERVAL_MS, self._auto_save_loop)
+            
     def update_shared_position(self, current_window):
         """
         Kimenti a megadott ablak aktuális pozícióját a közös változóba.
@@ -240,7 +274,7 @@ class App(customtkinter.CTk):
 
 
     def secret_callback(self, event):
-            """Ez a függvény fut le, ha a Fable III feliratra kattintasz."""
+            """Ez a függvény fut le, ha a Fable 3 feliratra kattintasz."""
             print("Titkos menü aktiválva!")
             self.status_label.configure(text="Secret settings unlocked!", text_color="red")
 

@@ -2,7 +2,7 @@ import customtkinter
 from pythonfiles.app_.generic_root_window import GenericRootWindow
 from pythonfiles.weapons.weapon_selection import WeaponsSelectionWindow
 from typing import Dict, Any
-
+()
 class Fable2RootWindow(GenericRootWindow):
     """
     Egy dedikált ablak a Fable 2 fegyverkategóriák (Melee, Ranged) számára.

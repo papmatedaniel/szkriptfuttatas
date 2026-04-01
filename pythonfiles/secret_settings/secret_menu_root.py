@@ -35,7 +35,6 @@ class SecretRootWindow(GenericRootWindow):
             title=title,
             data=secret_data,
             window_map=window_map,
-            deactivate_button_command=self.deactivate_all_secrets,
             label_text="Select a category"
         )
 

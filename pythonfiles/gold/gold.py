@@ -29,12 +29,12 @@ class GoldWindow(BaseNavWindow):
         self.add_gold_button.grid(row=2, column=0, padx=20, pady=10, sticky="ew")
         
         # Stop button
-        self.stop_button = customtkinter.CTkButton(
-            self.content_frame,
-            text="Stop",
-            command=self.stop_gold
-        )
-        self.stop_button.grid(row=3, column=0, padx=20, pady=10, sticky="ew")
+        # self.stop_button = customtkinter.CTkButton(
+        #     self.content_frame,
+        #     text="Stop",
+        #     command=self.stop_gold
+        # )
+        # self.stop_button.grid(row=3, column=0, padx=20, pady=10, sticky="ew")
 
         # Status label
         self.status_label = customtkinter.CTkLabel(

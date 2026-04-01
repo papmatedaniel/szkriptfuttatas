@@ -1,1 +1,1 @@
-Debug.SetHeroGodMode( false )
+--Fable 3 Menu created by papmatedaniel & NorbiRobin--

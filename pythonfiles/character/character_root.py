@@ -38,7 +38,6 @@ class CharacterRootWindow(GenericRootWindow):
             title="Character categories",
             data=character_data,
             window_map=window_map,
-            deactivate_button_command=self.deactivate_character_selection,
             label_text="Choose your character!"
         )
 

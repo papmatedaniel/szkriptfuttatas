@@ -44,15 +44,15 @@ class SecretSelectionWindow(BaseNavWindow):
             self.radio_buttons[self.data[option_name]] = rb
 
         # Stop Gomb
-        stop_row = half_point + 1
-        self.stop_btn = customtkinter.CTkButton(
-            self.content_frame, 
-            text="STOP", 
-            fg_color="red", 
-            hover_color="darkred",
-            command=self.stop_action
-        )
-        self.stop_btn.grid(row=stop_row, column=0, columnspan=2 if is_multi_col else 1, pady=20)
+        # stop_row = half_point + 1
+        # self.stop_btn = customtkinter.CTkButton(
+        #     self.content_frame, 
+        #     text="STOP", 
+        #     fg_color="red", 
+        #     hover_color="darkred",
+        #     command=self.stop_action
+        # )
+        # self.stop_btn.grid(row=stop_row, column=0, columnspan=2 if is_multi_col else 1, pady=20)
 
     def handle_selection(self):
         val = self.radio_var.get()

@@ -63,13 +63,13 @@ class CharacterSelectionWindow(BaseNavWindow):
             last_row = row_offset
 
         # Add the 'Stop' button
-        self.deactivate_button = customtkinter.CTkButton(
-            self.content_frame,
-            text="Stop",
-            command=self.deactivate_character_event
-        )
-        self.deactivate_button.grid(row=last_row, column=0, pady=20, padx=20, sticky="ew", columnspan=2 if num_options > 8 else 1)
-        last_row += 1
+        # self.deactivate_button = customtkinter.CTkButton(
+        #     self.content_frame,
+        #     text="Stop",
+        #     command=self.deactivate_character_event
+        # )
+        # self.deactivate_button.grid(row=last_row, column=0, pady=20, padx=20, sticky="ew", columnspan=2 if num_options > 8 else 1)
+        # last_row += 1
 
         self.selected_label = customtkinter.CTkLabel(
             self.content_frame,

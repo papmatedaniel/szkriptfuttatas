@@ -17,7 +17,6 @@ class GenericRootWindow(BaseNavWindow):
                  title: str,
                  data: Dict[str, Any],
                  window_map: Dict[str, Dict[str, Any]],
-                 deactivate_button_command=None,
                  label_text: str = "Choose a category!"):
         """
         Initializes the generic root window.
@@ -37,7 +36,6 @@ class GenericRootWindow(BaseNavWindow):
         super().__init__(master_window, title, width=400, height=500)
         self.data = data
         self.window_map = window_map
-        self.deactivate_button_command = deactivate_button_command
         self.label.configure(text=label_text)
         self.label.grid(row=0, column=0, padx=20, pady=20, columnspan=1)
 
@@ -60,15 +58,15 @@ class GenericRootWindow(BaseNavWindow):
             row_offset += 1
         
         # Add a "Stop" button if a command is provided
-        if self.deactivate_button_command:
-            self.deactivate_button = customtkinter.CTkButton(
-                self.content_frame,
-                text="Stop",
-                command=self.deactivate_button_command,
-                fg_color="red"
-            )
-            # Place the stop button below the category buttons
-            self.deactivate_button.grid(row=row_offset + 1, column=0, padx=20, pady=15, sticky="ew")
+        # if self.deactivate_button_command:
+        #     self.deactivate_button = customtkinter.CTkButton(
+        #         self.content_frame,
+        #         text="Stop",
+        #         command=self.deactivate_button_command,
+        #         fg_color="red"
+        #     )
+        #     # Place the stop button below the category buttons
+        #     self.deactivate_button.grid(row=row_offset + 1, column=0, padx=20, pady=15, sticky="ew")
 
     def show_category_window(self, category_name: str):
         """
