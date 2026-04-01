@@ -124,18 +124,18 @@ class App(customtkinter.CTk):
         
         # Manuális "Save" gomb (átnevezve az egyértelműség kedvéért)
         # JAVÍTÁS: A manuális mentésnél jelezzük, hogy ez NEM automata (is_auto_save=False alapértelmezett)
-        # self.button_save = customtkinter.CTkButton(self.main_frame, text="Save Now (Manual)", command=lambda: self.save_handler.handle_save_button_click(is_auto_save=False))
-        # self.button_save.grid(row=7, column=0, padx=20, pady=5)
+        self.button_save = customtkinter.CTkButton(self.main_frame, text="Save Now (Manual)", command=lambda: self.save_handler.handle_save_button_click(is_auto_save=False))
+        self.button_save.grid(row=6, column=0, padx=20, pady=5)
         
         # ÚJ: Auto-save státusz címke
         self.auto_save_label = customtkinter.CTkLabel(self.main_frame, 
                                                     text=f"Auto-saving every {self.AUTO_SAVE_INTERVAL_MS // 1000} seconds.", 
                                                     font=customtkinter.CTkFont(size=10, slant="italic"))
-        self.auto_save_label.grid(row=6, column=0, padx=20, pady=(0, 5))
+        self.auto_save_label.grid(row=7, column=0, padx=20, pady=(0, 5))
         
         # Status label for App messages
         self.status_label = customtkinter.CTkLabel(self.main_frame, text="", font=customtkinter.CTkFont(size=12))
-        self.status_label.grid(row=7, column=0, padx=20, pady=(5, 10), sticky="s")
+        self.status_label.grid(row=8, column=0, padx=20, pady=(5, 10), sticky="s")
 
         # A global_morph_vars szótár mellé/fölé:
         self.global_reset_morphs = customtkinter.BooleanVar(value=False)
