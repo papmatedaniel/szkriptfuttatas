@@ -129,8 +129,8 @@ class SaveHandler:
             self.last_saved_content = current_content
             print(f"Data successfully saved to '{file_path}'")
 
-            # 2 másodperc múlva törlés indítása
-            t = threading.Timer(2.0, self._clear_gui_and_file, args=[file_path])
+            # 4 másodperc múlva törlés indítása
+            t = threading.Timer(4.0, self._clear_gui_and_file, args=[file_path])
             self.active_timers.append(t)
             t.start()
             self.active_timers = [t for t in self.active_timers if t.is_alive()]
